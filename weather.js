@@ -4,6 +4,7 @@ const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q="
 const input = document.getElementById("input");
 const button = document.querySelector("#input-row button");
 const weather = document.getElementById("weather");
+const weatherIcon = document.getElementById("weather-icon");
 
 async function getWeather(city) {
     city = city.trim();
@@ -14,6 +15,7 @@ async function getWeather(city) {
         input.focus();
         return;
     }
+
     const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
 
     if (!response.ok) {
@@ -23,9 +25,30 @@ async function getWeather(city) {
         input.focus();
         return;
     }
+
     const data = await response.json();
 
     // console.log(data);
+
+    const condition = data.weather[0].main;
+
+    if (condition === "Clear") {
+        weatherIcon.src = "images/Clear.png";
+    } else if (condition === "Clouds") {
+        weatherIcon.src = "images/Clouds.png";
+    } else if (condition === "Drizzle") {
+        weatherIcon.src = "images/Drizzle.png";
+    } else if (condition === "Fog" ||
+        condition === "Mist" ||
+        condition === "Haze") {
+        weatherIcon.src = "images/Fog-Mist-Haze.png";
+    } else if (condition === "Rain") {
+        weatherIcon.src = "images/Rain.png";
+    } else if (condition === "Snow") {
+        weatherIcon.src = "images/Snow.png";
+    } else if (condition === "Thunderstorm") {
+        weatherIcon.src = "images/Thunderstorm.png";
+    }
 
     document.getElementById("city").textContent = data.name;
     document.getElementById("temp").textContent = Math.round(data.main.temp) + "°C";
